@@ -6,61 +6,35 @@
 
 using namespace std;
 
-struct Cuenta
-{
-    char titular[50];
-    int numeroCuenta;
-    double saldo;
+struct Tiempo {
+    int horas;
+    int minutos;
+    int segundos;
 };
 
-void depositar(Cuenta &cuenta, double cantidad);
-void retirar(Cuenta &cuenta, double cantidad);
+Tiempo sumarTiempo(const Tiempo& t1, const Tiempo& t2) {
+    Tiempo resultado;
 
-int main()
-{
-    Cuenta miCuenta = {"Brayam Usnayo", 1004589, 500.00};
-    double montoDeposito, montoRetiro;
+    resultado.segundos = t1.segundos + t2.segundos;
+    int minutosExtra = resultado.segundos / 60;
+    resultado.segundos %= 60;
 
-    cout << "Titular: " << miCuenta.titular << endl;
-    cout << "Numero de cuenta: " << miCuenta.numeroCuenta << endl;
-    cout << "Saldo inicial: " << miCuenta.saldo << " Bs." << endl;
+    resultado.minutos = t1.minutos + t2.minutos + minutosExtra;
+    int horasExtra = resultado.minutos / 60;
+    resultado.minutos %= 60;
 
-    cout << "\nIngrese monto a depositar: ";
-    cin >> montoDeposito;
-    depositar(miCuenta, montoDeposito);
+    resultado.horas = t1.horas + t2.horas + horasExtra;
 
-    cout << "\nIngrese monto a retirar: ";
-    cin >> montoRetiro;
-    retirar(miCuenta, montoRetiro);
+    return resultado;
+}
 
-    cout << "\n--- ESTADO FINAL ---" << endl;
-    cout << "Saldo final: " << miCuenta.saldo << " Bs." << endl;
+int main() {
+    Tiempo t1 = {2, 45, 50};
+    Tiempo t2 = {1, 30, 25};
+
+    Tiempo suma = sumarTiempo(t1, t2);
+
+    cout << suma.horas << "h " << suma.minutos << "m " << suma.segundos << "s" << endl;
 
     return 0;
-}
-
-void depositar(Cuenta &cuenta, double cantidad)
-{
-    if (cantidad > 0)
-    {
-        cuenta.saldo += cantidad;
-        cout << "Deposito exitoso. Nuevo saldo: " << cuenta.saldo << " Bs." << endl;
-    }
-    else
-    {
-        cout << "Cantidad invalida para depositar." << endl;
-    }
-}
-
-void retirar(Cuenta &cuenta, double cantidad)
-{
-    if (cantidad > 0 && cantidad <= cuenta.saldo)
-    {
-        cuenta.saldo -= cantidad;
-        cout << "Retiro exitoso. Nuevo saldo: " << cuenta.saldo << " Bs." << endl;
-    }
-    else
-    {
-        cout << "Saldo insuficiente o monto invalido." << endl;
-    }
 }
